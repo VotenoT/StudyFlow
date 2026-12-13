@@ -1,1 +1,29 @@
-{"name":"studyflow","compatibility_date":"2026-02-15","assets":{"directory":"./dist","not_found_handling":"single-page-application"}}
+{
+  "name": "studyflow",
+  "compatibility_date": "2026-02-15",
+  "main": "worker.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "GLOBAL",
+        "class_name": "GlobalStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "GlobalStore"
+      ]
+    }
+  ]
+}

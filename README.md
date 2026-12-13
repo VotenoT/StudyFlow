@@ -1,14 +1,7 @@
 # StudyFlow
-Demonstração funcional da central de estudos, em português, inspirada nas referências EstudaMais.
+React + Vite + TypeScript. npm ci; npm run build; npm run deploy:production.
 
-- Início, atividades, IA Aulas, agenda, checklist, horários, automação, álbum e admin demonstrativo.
-- React + Vite + TypeScript estrito; hospedagem estática e PWA. `npm ci`, `npm run dev`, `npm run build`, `npm run preview`.
-- O modo demo grava dados no próprio navegador. Não tem autenticação, sincronização, IA externa, CMSP real, compartilhamento, push ou execução em segundo plano. O Admin edita somente perfis fictícios nesta instalação. Não inserir dados pessoais reais.
-- Resumos são produzidos a partir de roteiros fictícios. Automações executam no navegador nas ações descritas na interface; não use como alarmes. As imagens de exemplo são ilustrações locais e fotos importadas não são enviadas.
-- Cloudflare Workers Static Assets: mantenha `npm run deploy:production` no Workers Builds (build separado opcional). Valide sem publicar com `npm run deploy:production -- --dry-run`. O comando da demo compila a interface e publica somente o Worker estático `studyflow`; não aplica migrações nem apaga bancos ou buckets. Use um Worker separado para experimentos.
-- O código anterior permanece no histórico Git; esta branch não altera deploys existentes.
+## Administração global
+O Worker usa um Durable Object SQLite. Configure no Cloudflare os secrets ADMIN_CODE (o código combinado entre administradores) e ADMIN_PASSWORD (senha aleatória forte, mínimo 20 caracteres). Nunca inclua os valores no Git. O Admin fica bloqueado sem ambos. Na aba Admin, informe código e senha. Edite as abas e clique em Publicar para todos. Os estudantes atualizam conteúdo a cada 30 segundos. O limite de cada publicação é 900 KB, incluindo imagens. Não há migração automática de fotos/dados locais antigos.
 
-
-## Teste de navegador
-
-Depois de `npm run build`: `pip install playwright==1.62.0 pillow==13.0.0`, `python -m playwright install chromium` e `python tests/browser-smoke.py`. O teste inicia um servidor HTTP local descartável.
+Checklist, favoritos, progresso e leituras são locais ao navegador; ainda não existe autenticação individual ou sincronização pessoal entre aparelhos. A IA e CMSP continuam demonstrativos. O álbum é visível a qualquer visitante: não publique imagens pessoais sem autorização. Não use perfis fictícios como autenticação. Para testes locais completos use wrangler dev após build e secrets em .dev.vars (ignorado pelo Git). Vite sozinho não fornece API.
