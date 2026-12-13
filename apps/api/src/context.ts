@@ -80,7 +80,7 @@ export async function limitAuth(c: ApiContext) {
 
 export async function requireOptionalCapacity(c: ApiContext) {
   const state = await c.get('store').quota(Date.now());
-  if (state === 'restricted' || (state === 'unknown' && c.env.STAGE === 'staging')) {
+  if (state === 'restricted' || (state === 'unknown' && c.env.STAGE === 'production')) {
     throw new ApiError('UNAVAILABLE');
   }
 }

@@ -38,8 +38,8 @@ export async function clientBucket(secret: string, client: string) {
 export function checkedOrigin(env: { STAGE: string; APP_ORIGIN: string; RP_ID: string }) {
   const url = new URL(env.APP_ORIGIN);
   const local = env.STAGE === 'local' && url.hostname === 'localhost' && url.protocol === 'http:';
-  const staging = env.STAGE === 'staging' && url.protocol === 'https:' && !url.hostname.endsWith('.invalid');
-  if (env.APP_ORIGIN !== url.origin || env.RP_ID !== url.hostname || (!local && !staging)) {
+  const production = env.STAGE === 'production' && url.protocol === 'https:' && !url.hostname.endsWith('.invalid');
+  if (env.APP_ORIGIN !== url.origin || env.RP_ID !== url.hostname || (!local && !production)) {
     throw new ApiError('UNAVAILABLE');
   }
   return url.origin;

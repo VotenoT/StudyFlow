@@ -21,7 +21,7 @@ Abra [http://localhost:8787](http://localhost:8787/) usando exatamente esse ende
 npx playwright install --with-deps chromium
 npm run check
 npm run bench:local
-npx wrangler deploy --env staging --dry-run --outdir test-results/staging
+STUDYFLOW_D1_DATABASE_ID=00000000-0000-4000-8000-000000000002 npm run deploy:production -- --dry-run
 ```
 
 O teste E2E inicia um Worker e cria um D1 descartável com convites aleatórios. Se já houver um binário Chromium no ambiente, defina `STUDYFLOW_CHROMIUM` com o caminho. Use `npm run build:core` para compilar o Core de forma independente. GitHub Actions executa esta validação em pushes e pull requests quando o projeto estiver em um repositório GitHub.
@@ -39,4 +39,4 @@ O teste E2E inicia um Worker e cria um D1 descartável com convites aleatórios.
 | [Desempenho](docs/specs/performance.md) | Medições locais e roteiro de benchmark Cloudflare |
 | [Aceitação e limitações](docs/specs/acceptance.md) | Matriz e encaminhamento para VR — QA |
 
-As configurações de homologação usam um domínio reservado e um ID D1 de exemplo. A homologação real, o piloto e a Fase 1 dependem das liberações descritas na matriz.
+O deploy usa o Worker studyflow em produção. Consulte o [runbook de produção](docs/runbooks/production.md) para configurar o banco e o secret. O piloto com estudantes reais e a Fase 1 continuam sujeitos às liberações da matriz.

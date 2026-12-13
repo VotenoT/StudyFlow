@@ -19,7 +19,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
-      - run: npx wrangler deploy --env staging --dry-run --outdir test-results/staging
+      - run: npm run deploy:production -- --dry-run
+        env:
+          STUDYFLOW_D1_DATABASE_ID: 00000000-0000-4000-8000-000000000002
       - uses: actions/upload-artifact@v6
         if: always()
         with:

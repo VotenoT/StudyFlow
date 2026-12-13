@@ -22,7 +22,8 @@
     "invite:local": "node scripts/local-invite.mjs",
     "check": "npm run typecheck && npm run build && npm test && npm run test:e2e",
     "quota:sql": "node scripts/quota-sql.mjs",
-    "bench:local": "npm run build:web && node scripts/bench-local.mjs"
+    "bench:local": "npm run build:web && node scripts/bench-local.mjs",
+    "deploy:production": "npm run build:web && node scripts/deploy-production.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260214.0",
