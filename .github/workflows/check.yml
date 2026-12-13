@@ -15,7 +15,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run deploy:production -- --dry-run --outdir /tmp/studyflow-worker
 
       - uses: actions/setup-python@v5
         with:

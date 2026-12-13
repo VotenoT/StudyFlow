@@ -5,7 +5,7 @@ Demonstração funcional da central de estudos, em português, inspirada nas ref
 - React + Vite + TypeScript estrito; hospedagem estática e PWA. `npm ci`, `npm run dev`, `npm run build`, `npm run preview`.
 - O modo demo grava dados no próprio navegador. Não tem autenticação, sincronização, IA externa, CMSP real, compartilhamento, push ou execução em segundo plano. O Admin edita somente perfis fictícios nesta instalação. Não inserir dados pessoais reais.
 - Resumos são produzidos a partir de roteiros fictícios. Automações executam no navegador nas ações descritas na interface; não use como alarmes. As imagens de exemplo são ilustrações locais e fotos importadas não são enviadas.
-- Cloudflare Workers Static Assets: build `npm run build` e deploy manual `npx wrangler deploy` após revisar o destino. Não configure migrations/D1/R2 na demo. Não use o Worker de produção como ambiente de teste.
+- Cloudflare Workers Static Assets: mantenha `npm run deploy:production` no Workers Builds (build separado opcional). Valide sem publicar com `npm run deploy:production -- --dry-run`. O comando da demo compila a interface e publica somente o Worker estático `studyflow`; não aplica migrações nem apaga bancos ou buckets. Use um Worker separado para experimentos.
 - O código anterior permanece no histórico Git; esta branch não altera deploys existentes.
 
 
