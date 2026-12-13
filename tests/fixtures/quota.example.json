@@ -1,8 +1,0 @@
-{
-  "observedAt": "2026-12-13T15:00:00Z",
-  "workerRequests": 70000,
-  "d1RowsRead": 12000,
-  "d1RowsWritten": 2000,
-  "d1AccountBytes": 2000000,
-  "d1LargestDatabaseBytes": 1000000
-}

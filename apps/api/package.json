@@ -1,1 +1,0 @@
-{"name":"@studyflow/api","private":true,"type":"module","dependencies":{"@simplewebauthn/server":"^13.2.0","@studyflow/contracts":"0.1.0","@studyflow/core":"0.1.0","@studyflow/infra-cf":"0.1.0","hono":"^4.12.0","zod":"^4.3.6"}}

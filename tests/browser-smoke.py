@@ -1,0 +1,90 @@
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from functools import partial
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory="dist")); Thread(target=server.serve_forever,daemon=True).start()
+url="http://127.0.0.1:"+str(server.server_port)+"/"
+from playwright.sync_api import sync_playwright,expect
+from pathlib import Path
+import os
+from PIL import Image
+from io import BytesIO
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv("STUDYFLOW_CHROMIUM") or None,args=["--no-sandbox"])
+ page=b.new_page(viewport={"width":1440,"height":900},accept_downloads=True)
+ err=[];page.on("pageerror",lambda e:err.append(str(e)))
+ page.set_default_timeout(5000)
+ def go(name):page.get_by_role("navigation",name="Menu principal").get_by_role("button",name=name,exact=True).click()
+ def modal():return page.get_by_role("dialog")
+ def submit():modal().get_by_role("button",name="Salvar",exact=True).click()
+ def close():modal().get_by_role("button",name="Fechar",exact=True).click()
+ page.goto(url)
+ expect(page.get_by_role("heading",name="Olá, estudante! 👋")).to_be_visible()
+ go("Atividades");page.get_by_role("button",name="Nova atividade").click()
+ modal().get_by_label("Título").fill("Ensaio de QA");modal().get_by_label("Descrição").fill("Registrar no navegador");submit()
+ page.get_by_label("Buscar nesta página").fill("ensaio")
+ expect(page.get_by_role("button",name="Editar Ensaio de QA")).to_be_visible()
+ page.get_by_role("button",name="Editar Ensaio de QA").click();modal().get_by_label("Título").fill("Ensaio editado");submit()
+ page.get_by_role("checkbox",name="Concluir Ensaio editado").click()
+ page.get_by_role("button",name="Concluídas",exact=True).click()
+ expect(page.get_by_role("button",name="Editar Ensaio editado")).to_be_visible()
+ page.reload();page.get_by_role("button",name="Concluídas",exact=True).click()
+ expect(page.get_by_role("button",name="Editar Ensaio editado")).to_be_visible()
+ print("PASS criar, buscar, editar, concluir e persistir atividade")
+ go("Agenda");page.get_by_role("button",name="Evento",exact=True).click()
+ modal().get_by_label("Título").fill("Simulado de QA");modal().get_by_label("Horário").fill("17:30");submit()
+ expect(page.get_by_role("button",name="17:30 Simulado de QA Estudo",exact=False)).to_be_visible()
+ page.get_by_role("button",name="Semana",exact=True).click()
+ expect(page.get_by_role("heading",name="Semana de aulas")).to_be_visible()
+ page.get_by_role("button",name="Próximo mês").click()
+ page.get_by_role("button",name="Mês anterior").click()
+ print("PASS criação de evento, visão semanal e calendário")
+ go("Checklist");page.get_by_label("Novo item de checklist").fill("Estudar química")
+ page.get_by_role("button",name="Adicionar",exact=True).click(); page.get_by_label("Estudar química",exact=True).check()
+ page.reload();expect(page.get_by_label("Estudar química",exact=True)).to_be_checked()
+ go("Automação");page.get_by_role("switch", name="Criar uma revisão ao salvar resumo",exact=False).check()
+ go("IA Aulas");page.get_by_role("button",name="Gerar resumo").click();page.get_by_role("button",name="Gerar resumo").click()
+ expect(page.get_by_text("Produtores transformam energia solar",exact=False)).to_be_visible()
+ page.get_by_role("button",name="Salvar nos estudos").click();expect(page.get_by_role("button",name="Salvo",exact=True)).to_be_disabled()
+ state=page.evaluate("JSON.parse(localStorage.getItem('studyflow-demo-v1'))")
+ assert sum(e['id']=='lesson:cadeia' for e in state['events'])==1
+ assert sum(t['id']=='review:cadeia' for t in state['tasks'])==1
+ print("PASS checklist, resumos, automações e deduplicação")
+ go("Álbum")
+ page.get_by_role("button",name="Adicionar foto").click()
+ modal().get_by_label("Título").fill("Imagem QA")
+ buf=BytesIO();Image.new("RGB",(26,40),"#6739ef").save(buf,format="PNG");png=buf.getvalue()
+ modal().get_by_label("Imagem local").set_input_files({"name":"qa.png","mimeType":"image/png","buffer":png});submit()
+ expect(page.get_by_role("button",name="Abrir Imagem QA")).to_be_visible()
+ page.locator(".photo").filter(has_text="Imagem QA").get_by_role("button",name="Favoritar",exact=True).click()
+ page.get_by_role("button",name="Favoritas",exact=True).click();expect(page.get_by_role("button",name="Abrir Imagem QA")).to_be_visible()
+ page.get_by_role("button",name="Abrir Imagem QA").click();expect(modal().locator("img")).to_be_visible();close()
+ print("PASS importar foto local, favoritar e abrir")
+ go("Admin");page.get_by_role("button",name="Usuários",exact=True).click()
+ page.get_by_role("button",name="Novo perfil").click();modal().get_by_label("Nome").fill("Perfil QA");submit()
+ expect(page.get_by_text("Perfil QA",exact=True)).to_be_visible()
+ page.get_by_role("button",name="Visão geral",exact=True).click()
+ with page.expect_download() as d:page.get_by_role("button",name="Exportar JSON").click()
+ assert d.value.suggested_filename=="studyflow-demo.json"
+ print("PASS perfil fictício e exportação")
+ assert not err,err
+ for w in (320,390,768,1440):
+  page.set_viewport_size({"width":w,"height":860})
+  for slug in ("inicio","atividades","aulas","agenda","checklist","horarios","automacao","album","admin"):
+   page.goto(url+"#"+slug)
+   expect(page.get_by_role("heading",level=1)).to_be_visible()
+   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(w,slug,page.evaluate("document.documentElement.scrollWidth"))
+  if w==390:
+   page.get_by_role("navigation",name="Menu do celular").get_by_role("button",name="Mais").click()
+   modal().get_by_role("button",name="Álbum",exact=True).click()
+   expect(page.get_by_role("heading",name="Álbum",exact=True)).to_be_visible()
+ page.context.set_offline(False)
+ page.goto(url+"#atividades")
+ page.wait_for_function("navigator.serviceWorker.controller !== null")
+ page.context.set_offline(True)
+ page.reload()
+ expect(page.get_by_role("heading",name="Atividades",exact=True)).to_be_visible()
+ page.get_by_role("navigation",name="Menu principal").get_by_role("button",name="Checklist",exact=True).click()
+ expect(page.get_by_label("Estudar química",exact=True)).to_be_checked()
+ print("PASS abertura offline após primeiro carregamento")
+ print("PASS 36 combinações de layout, mais navegação móvel")
+ b.close()
