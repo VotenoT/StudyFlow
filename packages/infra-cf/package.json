@@ -1,0 +1,1 @@
+{"name":"@studyflow/infra-cf","version":"0.1.0","private":true,"type":"module","exports":"./src/index.ts","dependencies":{"@studyflow/contracts":"0.1.0","@studyflow/core":"0.1.0","drizzle-orm":"^0.45.1"}}

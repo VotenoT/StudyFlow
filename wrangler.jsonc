@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studyflow-local",
+  "main": "apps/api/src/index.ts",
+  "compatibility_date": "2026-02-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./apps/web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "vars": {
+    "STAGE": "local",
+    "APP_ORIGIN": "http://localhost:8787",
+    "RP_ID": "localhost"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "studyflow-local",
+    "database_id": "00000000-0000-4000-8000-000000000001",
+    "migrations_dir": "packages/infra-cf/migrations"
+  }],
+  "r2_buckets": [{"binding": "ALBUM", "bucket_name": "studyflow-local-reserved"}],
+  "triggers": {"crons": ["*/5 * * * *"]},
+  "observability": {"enabled": false},
+  "env": {
+    "staging": {
+      "name": "studyflow-homolog",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{"pattern": "studyflow-homolog.example.invalid", "custom_domain": true}],
+      "vars": {
+        "STAGE": "staging",
+        "APP_ORIGIN": "https://studyflow-homolog.example.invalid",
+        "RP_ID": "studyflow-homolog.example.invalid"
+      },
+      "d1_databases": [{
+        "binding": "DB",
+        "database_name": "studyflow-homolog",
+        "database_id": "00000000-0000-4000-8000-000000000002",
+        "migrations_dir": "packages/infra-cf/migrations"
+      }],
+      "r2_buckets": [],
+      "triggers": {"crons": ["*/5 * * * *"]},
+      "observability": {"enabled": false}
+    }
+  }
+}

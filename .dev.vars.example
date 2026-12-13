@@ -1,0 +1,2 @@
+# Generate a unique local key with: node -p "require('node:crypto').randomBytes(32).toString('hex')"
+RATE_SECRET=

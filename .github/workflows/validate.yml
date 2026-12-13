@@ -1,0 +1,29 @@
+name: Foundation validation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - run: npx wrangler deploy --env staging --dry-run --outdir test-results/staging
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: foundation-validation
+          path: |
+            coverage/coverage-summary.json
+            test-results/playwright.json
