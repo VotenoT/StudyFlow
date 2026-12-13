@@ -1,0 +1,4 @@
+# Configuração futura do Worker local; copiar para .dev.vars (ignorado).
+SUPABASE_URL=
+SUPABASE_PUBLISHABLE_KEY=
+# Chaves administrativas, se necessárias, devem ser secrets exclusivos do servidor.
