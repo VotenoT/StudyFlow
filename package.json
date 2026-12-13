@@ -1,41 +1,23 @@
 {
-  "name": "studyflow-foundation",
+  "name": "studyflow",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
-    "build": "npm run build:core && npm run build:web",
-    "build:core": "npm run build -w @studyflow/core",
-    "build:web": "vite build --config apps/web/vite.config.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --coverage",
-    "test:e2e": "playwright test",
-    "dev": "npm run build:web && wrangler dev --ip 127.0.0.1 --port 8787 --inspector-port 0",
-    "db:init": "wrangler d1 migrations apply studyflow-local --local",
-    "invite:local": "node scripts/local-invite.mjs",
-    "check": "npm run typecheck && npm run build && npm test && npm run test:e2e",
-    "quota:sql": "node scripts/quota-sql.mjs",
-    "bench:local": "npm run build:web && node scripts/bench-local.mjs",
-    "deploy:production": "npm run build:web && node scripts/deploy-production.mjs"
+    "dev": "vite --host 0.0.0.0",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "lucide-react": "0.468.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260214.0",
-    "@playwright/test": "^1.58.2",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^5.1.4",
-    "@vitest/coverage-v8": "^4.0.18",
-    "typescript": "~5.9.3",
-    "vite": "^7.3.1",
-    "vitest": "^4.0.18",
-    "wrangler": "^4.66.0"
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "typescript": "5.7.3",
+    "vite": "6.4.2"
   }
 }
