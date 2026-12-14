@@ -142,9 +142,9 @@ function App(){
      action={isAdmin?<button className="primary small" onClick={()=>edit({kind:'task'})}><Plus size={16}/> Nova atividade</button>:null}>
     <Tabs items={activityTabs} value={taskTab} set={setTaskTab} label="Situação das tarefas"/>
     <div className="activities-filters">
-     <label>Matéria<select value={subject} onChange={e=>setSubject(e.target.value)}>{['Todas',...subjects].map(x=><option key={x}>{x}</option>)}</select></label>
-     <label>Prioridade<select value={priority} onChange={e=>setPriority(e.target.value)}>{['Todas',...priorities].map(x=><option key={x}>{x}</option>)}</select></label>
-     <label>Prazo<select value={due} onChange={e=>setDue(e.target.value)}>{['Todos','Próximos 7 dias','Atrasados'].map(x=><option key={x}>{x}</option>)}</select></label>
+     <label>Matéria<select aria-label="Matéria" value={subject} onChange={e=>setSubject(e.target.value)}>{['Todas',...subjects].map(x=><option key={x}>{x}</option>)}</select></label>
+     <label>Prioridade<select aria-label="Prioridade" value={priority} onChange={e=>setPriority(e.target.value)}>{['Todas',...priorities].map(x=><option key={x}>{x}</option>)}</select></label>
+     <label>Prazo<select aria-label="Prazo" value={due} onChange={e=>setDue(e.target.value)}>{['Todos','Próximos 7 dias','Atrasados'].map(x=><option key={x}>{x}</option>)}</select></label>
     </div>
     {activityGroups.filter(g=>g.tasks.length).map(g=><section className="activities-group" key={g.key} aria-labelledby={'activities-group-'+g.key}>
      <h3 id={'activities-group-'+g.key} data-group={g.key}>{g.title}</h3>
