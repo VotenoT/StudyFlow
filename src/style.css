@@ -19,3 +19,20 @@ main{width:100%;max-width:1600px;min-width:0;padding:25px clamp(15px,2.4vw,34px)
 .home-top>.card:last-child{grid-area:checklist;margin:0}
 @media(max-width:1040px){.home-top{grid-template-columns:1fr 1fr;grid-template-areas:"banner banner" "stats stats" "streak checklist";grid-template-rows:auto}}
 @media(max-width:680px){.home-top{grid-template-columns:1fr;grid-template-areas:"banner" "stats" "streak" "checklist"}}
+
+/* StudyFlow motion: only composited properties for entrance effects. */
+@keyframes sf-enter {from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes sf-dialog {from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes sf-backdrop {from{opacity:0}to{opacity:1}}
+.page-motion{animation:sf-enter 220ms ease-out both}
+dialog[open]{animation:sf-dialog 200ms cubic-bezier(.2,.8,.2,1) both}
+dialog[open]::backdrop{animation:sf-backdrop 180ms ease-out both}
+.toast{transform:translateY(10px);transition:opacity 180ms ease,transform 180ms ease}
+.toast.visible{transform:translateY(0)}
+button,.list-button,.tabs button,.calendar button{transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+.meter i{transition:width 280ms cubic-bezier(.2,.8,.2,1)}
+.switchrow input{transition:background-color 180ms ease}
+.switchrow input::after{transition:left 180ms ease}
+.photo-image img{transition:transform 220ms ease}
+@media(hover:hover){.photo-image:hover img{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.page-motion,dialog[open],dialog[open]::backdrop{animation:none!important}.toast,button,.meter i,.switchrow input,.switchrow input::after,.photo-image img{transition:none!important}.toast,.photo-image:hover img{transform:none!important}}
