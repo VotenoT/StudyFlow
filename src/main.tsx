@@ -4,6 +4,7 @@ import {createRoot} from 'react-dom/client';
 import {Home,ClipboardList,Sparkles,CalendarDays,ListChecks,Clock,Zap,Images,Settings,GraduationCap,Search,Bell,UserRound,MoreHorizontal,ArrowRight,Plus,Check as Tick,ChevronLeft,ChevronRight,X,Flame,BookOpen,Play,Heart,Pencil,Trash2,LayoutGrid,List,Download,BarChart3,Shield} from 'lucide-react';
 import {today,shift,label,load,seed,storeKey,uid,progress,streak,generate,saveLesson,lessons,subjects,priorities,categories,ruleNames,rulesHelp,type State,type Task,type EventItem,type Photo} from './model';
 import './style.css';
+import NeuralCompanions from './neural-companions';
 import {loadPersonal,personal,globalContent,mergeGlobal,remember,type GlobalData} from './access';
 
 const nav=[['inicio','Início',Home],['atividades','Atividades',ClipboardList],['aulas','IA Aulas',Sparkles],['agenda','Agenda',CalendarDays],['checklist','Checklist',ListChecks],['horarios','Horários',Clock],['automacao','Automação',Zap],['album','Álbum',Images],['admin','Admin',Settings]] as const;
@@ -138,6 +139,7 @@ function App(){
  {isAdmin&&<div className="actions"><button className="primary" disabled={busy}>{busy?'Processando…':'Salvar'}</button>{(editor.kind==='task'||editor.kind==='event')&&editor.item&&<button type="button" className="secondary danger" onClick={()=>{if(editor.item){remove(editor.kind==='task'?'tasks':'events',editor.item.id);setEditor(null)}}}>Excluir</button>}</div>}</form></Modal>}
  {!editor&&popup&&<Modal title={popup==='alerts'?'Central de notificações':popup==='lesson'?'Roteiro da aula demonstrativa':'Perfil de demonstração'} close={()=>setPopup('')}>{popup==='alerts'?<><button className="secondary" onClick={()=>set(s=>({...s,read:[...new Set([...s.read,...alarms.map(a=>a.id)])]}))}>Marcar todas como lidas</button>{alarms.map(a=><button key={a.id} className="list-button" onClick={()=>{set(x=>({...x,read:[...new Set([...x.read,a.id])]}));setPopup('');edit({kind:'task',item:a.task})}}><Bell size={16}/><span><strong>{a.title}</strong><small>{a.text}</small></span><ChevronRight size={16}/></button>)}{!alarms.length&&<Empty>Não há avisos.</Empty>}</>:popup==='lesson'?<><h3>{lesson.title}</h3><p>{lesson.note}</p><ul className="topics">{lesson.topics.map(t=><li key={t}>{t}</li>)}</ul><p><strong>Exercício:</strong> {lesson.review}</p></>:<><p><strong>Estudante de demonstração</strong></p><p>Nenhuma conta conectada. Seu checklist, favoritos e progresso ficam neste navegador.</p><button className="secondary" onClick={exportState}><Download size={17}/> Exportar meus dados</button></>}</Modal>}
  {photo&&<Modal title={photo.title} close={()=>setPhoto(null)}><div className={'photo-image preview-photo theme'+photo.theme}>{photo.src?<img src={photo.src} alt={photo.title}/>:<span>{art[photo.theme]}</span>}</div><p>{photo.category}</p>{isAdmin&&<button className="secondary danger" onClick={()=>remove('photos',photo.id)}>Remover do álbum</button>}</Modal>}
+ <NeuralCompanions page={page}/>
  <div className={'toast '+(toast?'visible':'')} role="status">{toast}</div></div>
 }
 createRoot(document.getElementById('root')!).render(<App/>);
