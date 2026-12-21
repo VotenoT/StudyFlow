@@ -1,0 +1,19 @@
+.neural-companions{position:fixed;right:18px;bottom:18px;z-index:75;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none;font-family:inherit;max-width:min(88vw,300px)}
+.neural-companions button{font:inherit;cursor:pointer}
+.neural-stack,.neural-controls{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;width:100%}
+.neural-character{width:82px;height:82px;border:0!important;background:transparent!important;padding:0!important;filter:drop-shadow(0 7px 9px rgba(0,0,0,.15));animation:neural-hover 3.2s ease-in-out infinite;transition:scale .2s ease}
+.neural-character:hover{scale:1.07}.neural-character svg{width:100%;height:100%}
+.neural-bubble{position:relative;padding:12px 35px 12px 13px;width:min(275px,82vw);box-sizing:border-box;background:var(--surface,#fff);color:var(--text,#182133);border:1px solid #d9dfef;border-radius:15px;box-shadow:0 8px 27px rgba(17,24,39,.17);animation:neural-appear .25s ease-out}
+.neural-bubble-title{font-weight:800;font-size:12px;color:#6754bf}.neural-bubble-title span{font-size:9px;border:1px solid #bbb0f1;border-radius:5px;padding:1px 3px;margin-left:3px}
+.neural-bubble p{font-size:13px;line-height:1.45;margin:6px 0 0;color:inherit}
+.neural-close{position:absolute;top:6px;right:7px;border:0!important;background:transparent!important;color:inherit!important;font-size:20px!important;padding:2px 6px!important}
+.neural-picker{display:flex;gap:7px;border:1px solid #d9dfef;border-radius:13px;background:white;padding:8px;box-shadow:0 5px 16px #18213322}
+.neural-picker button{border:1px solid #e0e1ea!important;border-radius:8px!important;background:white!important;padding:4px!important;width:53px;height:53px}
+.neural-picker button[aria-pressed="true"]{border-color:#7862d7!important;background:#f3efff!important}
+.neural-picker svg{width:100%;height:100%}
+.neural-controls{flex-direction:row;width:auto;flex-wrap:wrap;justify-content:flex-end}
+.neural-controls button{border:1px solid #d9dfef!important;border-radius:20px!important;background:#fff!important;color:#333!important;padding:6px 9px!important;font-size:11px!important;box-shadow:0 2px 7px #0001}
+@keyframes neural-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes neural-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.neural-companions{right:12px;bottom:76px}.neural-character{width:65px;height:65px}.neural-bubble{width:min(260px,80vw)}}
+@media(prefers-reduced-motion:reduce){.neural-character,.neural-bubble{animation:none!important}.neural-character{transition:none!important}}
